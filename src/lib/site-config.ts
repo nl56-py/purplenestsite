@@ -5,6 +5,7 @@
 
 export const SITE_URL = "https://thepurplenesthostel.com";
 export const SITE_DOMAIN = "thepurplenesthostel.com";
+export const HMS_STUDENT_LOGIN_URL = "https://pnhms.vercel.app/student/login";
 export const SITE_NAME = "The Purple Nest Hostel";
 export const SITE_LEGAL_NAME = "The Purple Nest Hostel Pvt. Ltd.";
 export const SITE_TAGLINE = "Safe, clean & homely stay for students across 3 modern blocks in Gwarko, Lalitpur.";

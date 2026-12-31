@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { MapPin, Phone, X } from "lucide-react";
+import { LogIn, MapPin, Phone, X } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 import { telHref } from "@/lib/format";
+import { HMS_STUDENT_LOGIN_URL } from "@/lib/site-config";
 import { SocialLinks } from "./social-links";
 import { Logo } from "./logo";
 
@@ -51,25 +52,34 @@ export function SiteHeader({ settings, hasNotices }: { settings: SiteSettings; h
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="hidden items-center gap-5 xl:flex" aria-label="Desktop">
-            <Link href="/about" className="oswald text-[12px] !tracking-[0.18em] text-ink transition hover:text-brand">About</Link>
-            <Link href="/rooms" className="oswald text-[12px] !tracking-[0.18em] text-ink transition hover:text-brand">Rooms</Link>
-            <Link href="/facilities" className="oswald text-[12px] !tracking-[0.18em] text-ink transition hover:text-brand">Facilities</Link>
-            <Link href="/menu" className="oswald text-[12px] !tracking-[0.18em] text-ink transition hover:text-brand">Menu</Link>
-            <Link href="/gallery" className="oswald text-[12px] !tracking-[0.18em] text-ink transition hover:text-brand">Gallery</Link>
-            <Link href="/rules" className="oswald text-[12px] !tracking-[0.18em] text-ink transition hover:text-brand">Rules</Link>
-            <Link href="/contact" className="oswald text-[12px] !tracking-[0.18em] text-ink transition hover:text-brand">Contact</Link>
+          <nav className="hidden items-center gap-4 xl:flex" aria-label="Desktop">
+            <Link href="/about" className="oswald text-[12px] !tracking-[0.16em] text-ink transition hover:text-brand">About</Link>
+            <Link href="/rooms" className="oswald text-[12px] !tracking-[0.16em] text-ink transition hover:text-brand">Rooms</Link>
+            <Link href="/facilities" className="oswald text-[12px] !tracking-[0.16em] text-ink transition hover:text-brand">Facilities</Link>
+            <Link href="/menu" className="oswald text-[12px] !tracking-[0.16em] text-ink transition hover:text-brand">Menu</Link>
+            <Link href="/gallery" className="oswald text-[12px] !tracking-[0.16em] text-ink transition hover:text-brand">Gallery</Link>
+            <Link href="/rules" className="oswald text-[12px] !tracking-[0.16em] text-ink transition hover:text-brand">Rules</Link>
+            <Link href="/contact" className="oswald text-[12px] !tracking-[0.16em] text-ink transition hover:text-brand">Contact</Link>
           </nav>
 
-          <div className="flex items-center gap-4 sm:gap-6">
+          <div className="flex items-center gap-3 sm:gap-4">
             {settings.phone && (
-              <a href={telHref(settings.phone)} className="hidden items-center gap-2 md:flex">
+              <a href={telHref(settings.phone)} className="hidden items-center gap-2 lg:flex">
                 <Phone className="size-4 text-sun" aria-hidden />
                 <span className="oswald text-[13px] text-ink">Call</span>
                 <span className="oswald text-[14px] tracking-wider text-sun-dark">{settings.phone}</span>
               </a>
             )}
-            <Link href="/rooms" className="tbtn tbtn-brand hidden py-3 px-6 text-[11px] !tracking-[0.18em] sm:inline-flex">
+            <a
+              href={HMS_STUDENT_LOGIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1.5 border border-brand/40 bg-white px-4 py-2.5 oswald text-[11px] !tracking-[0.16em] text-brand transition hover:border-brand hover:bg-brand hover:text-white sm:inline-flex"
+            >
+              <LogIn className="size-3.5" aria-hidden />
+              Student Login
+            </a>
+            <Link href="/rooms" className="tbtn tbtn-brand hidden py-3 px-5 text-[11px] !tracking-[0.18em] sm:inline-flex">
               Book a bed
             </Link>
             <button
@@ -119,6 +129,17 @@ export function SiteHeader({ settings, hasNotices }: { settings: SiteSettings; h
           ))}
         </nav>
         <div className="flex flex-col items-center gap-4 pb-10">
+          <a
+            href={HMS_STUDENT_LOGIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={open ? 0 : -1}
+            onClick={() => setOpen(false)}
+            className="inline-flex items-center gap-2 bg-sun px-7 py-3 oswald text-[12px] !tracking-[0.2em] uppercase text-ink transition hover:bg-white"
+          >
+            <LogIn className="size-4" aria-hidden />
+            Student Login
+          </a>
           {settings.phone && (
             <a href={telHref(settings.phone)} tabIndex={open ? 0 : -1} className="oswald text-lg tracking-widest text-sun">
               {settings.phone}

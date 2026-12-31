@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
+import { HMS_STUDENT_LOGIN_URL } from "@/lib/site-config";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Admin login", robots: { index: false } };
@@ -30,6 +31,17 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         ) : (
           <LoginForm notAdmin={error === "not-admin"} />
         )}
+        <p className="mt-5 text-center text-xs text-muted">
+          Are you a resident student?{" "}
+          <a
+            href={HMS_STUDENT_LOGIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-brand underline hover:opacity-80"
+          >
+            Go to Student Login
+          </a>
+        </p>
       </div>
     </div>
   );

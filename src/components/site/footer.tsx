@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Phone, MapPin, Mail, Clock, ShieldCheck } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 import { telHref } from "@/lib/format";
+import { HMS_STUDENT_LOGIN_URL } from "@/lib/site-config";
 import { Logo } from "./logo";
 import { SocialLinks } from "./social-links";
 
@@ -124,6 +125,14 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               <Link href="/rooms" className="tbtn tbtn-brand mt-3 w-full justify-center py-2 text-[11px] !tracking-[0.16em]">
                 View Room Fees
               </Link>
+              <a
+                href={HMS_STUDENT_LOGIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2.5 inline-flex w-full items-center justify-center border border-brand/30 py-2 oswald text-[11px] !tracking-[0.16em] uppercase text-brand transition hover:border-brand hover:bg-brand hover:text-white"
+              >
+                Student Login
+              </a>
             </div>
           </div>
         </div>
@@ -137,6 +146,15 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             <Link href="/contact" className="hover:text-brand">Location Map</Link>
             <span>•</span>
             <Link href="/rules" className="hover:text-brand">Hostel Rules</Link>
+            <span>•</span>
+            <a
+              href={HMS_STUDENT_LOGIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-brand font-medium text-ink"
+            >
+              Student Login
+            </a>
             <span>•</span>
             <Link href="/admin" className="text-muted/70 hover:text-brand font-mono">
               Admin Login
